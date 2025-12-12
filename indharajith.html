@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)file:///C:/Users/JAGATH/indharajith.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Emotion-Based Grocery &amp; Billing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef5ff;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #002b5c;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        .item-row {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+        }
+        button {
+            padding: 12px;
+            width: 100%;
+            background: #002b5c;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #004080;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background: #002b5c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Emotion-Based Grocery Predictor &amp; Billing System</h1>
+
+<div class="box">
+    <label><b>Select Mood:</b></label>
+    <select id="mood">
+        <option value="">-- select --</option>
+        <option value="happy">Happy</option>
+        <option value="sad">Sad</option>
+        <option value="stressed">Stressed</option>
+        <option value="tired">Tired</option>
+        <option value="excited">Excited</option>
+    </select>
+
+    <label><b>Select Weather:</b></label>
+    <select id="weather">
+        <option value="">-- select --</option>
+        <option value="cold">Cold</option>
+        <option value="hot">Hot</option>
+        <option value="rainy">Rainy</option>
+        <option value="humid">Humid</option>
+    </select>
+
+    <br><br>
+    <button onclick="generateList()">Generate Grocery List</button>
+</div>
+
+<div class="box">
+    <h2>Recommended Grocery Items</h2>
+    <div id="itemsList">
+            <div class="item-row">
+                <label>
+                    <input type="checkbox" class="itemCheck" value="Soup">
+                    Soup
+                </label>
+                <span>₹50</span>
+            </div>
+        
+            <div class="item-row">
+                <label>
+                    <input type="checkbox" class="itemCheck" value="Warm Bread">
+                    Warm Bread
+                </label>
+                <span>₹40</span>
+            </div>
+        
+            <div class="item-row">
+                <label>
+                    <input type="checkbox" class="itemCheck" value="Cereal">
+                    Cereal
+                </label>
+                <span>₹90</span>
+            </div>
+        
+            <div class="item-row">
+                <label>
+                    <input type="checkbox" class="itemCheck" value="Peanut Butter">
+                    Peanut Butter
+                </label>
+                <span>₹150</span>
+            </div>
+        
+            <div class="item-row">
+                <label>
+                    <input type="checkbox" class="itemCheck" value="Hot Chocolate">
+                    Hot Chocolate
+                </label>
+                <span>₹100</span>
+            </div>
+        
+            <div class="item-row">
+                <label>
+                    <input type="checkbox" class="itemCheck" value="Coffee">
+                    Coffee
+                </label>
+                <span>₹120</span>
+            </div>
+        
+            <div class="item-row">
+                <label>
+                    <input type="checkbox" class="itemCheck" value="Potatoes">
+                    Potatoes
+                </label>
+                <span>₹40</span>
+            </div>
+        
+            <div class="item-row">
+                <label>
+                    <input type="checkbox" class="itemCheck" value="Ghee">
+                    Ghee
+                </label>
+                <span>₹200</span>
+            </div>
+        </div>
+</div>
+
+<div class="box">
+    <h2>Billing Section</h2>
+    <button onclick="generateBill()">Generate Bill</button>
+    <div id="billOutput">
+        <h3>Your Bill</h3>
+        <table>
+            <tbody><tr>
+                <th>Item</th>
+                <th>Price (₹)</th>
+            </tr>
+    
+            <tr>
+                <td>Warm Bread</td>
+                <td>40</td>
+            </tr>
+        
+            <tr>
+                <td>Hot Chocolate</td>
+                <td>100</td>
+            </tr>
+        
+        <tr>
+            <th>Total Amount</th>
+            <th>₹140</th>
+        </tr>
+        </tbody></table>
+    </div>
+</div>
+
+<script>
+const moodFoods = {
+    happy: ["Ice Cream", "Soda", "Chips", "Chocolate"],
+    sad: ["Soup", "Warm Bread", "Cereal", "Peanut Butter"],
+    stressed: ["Tea", "Dark Chocolate", "Oatmeal", "Walnuts"],
+    tired: ["Coffee", "Bananas", "Eggs", "Granola"],
+    excited: ["Pizza Base", "Cheese", "Chicken Wings", "Popcorn"]
+};
+
+const weatherFoods = {
+    cold: ["Hot Chocolate", "Coffee", "Potatoes", "Ghee"],
+    hot: ["Curd", "Coconut Water", "Cucumber", "Juice"],
+    rainy: ["Pakoda Mix", "Tea Leaves", "Onions", "Ginger"],
+    humid: ["Watermelon", "Electrolyte Pack", "Mint", "Lemon"]
+};
+
+const priceList = {
+    "Ice Cream": 120, "Soda": 40, "Chips": 30, "Chocolate": 60,
+    "Soup": 50, "Warm Bread": 40, "Cereal": 90, "Peanut Butter": 150,
+    "Tea": 30, "Dark Chocolate": 70, "Oatmeal": 80, "Walnuts": 200,
+    "Coffee": 120, "Bananas": 40, "Eggs": 60, "Granola": 100,
+    "Pizza Base": 50, "Cheese": 80, "Chicken Wings": 150, "Popcorn": 40,
+    "Hot Chocolate": 100, "Potatoes": 40, "Ghee": 200,
+    "Curd": 30, "Coconut Water": 40, "Cucumber": 20, "Juice": 50,
+    "Pakoda Mix": 35, "Tea Leaves": 35, "Onions": 25, "Ginger": 30,
+    "Watermelon": 60, "Electrolyte Pack": 25, "Mint": 10, "Lemon": 5
+};
+
+function generateList() {
+    const mood = document.getElementById("mood").value;
+    const weather = document.getElementById("weather").value;
+
+    const output = document.getElementById("itemsList");
+    output.innerHTML = "";
+
+    let finalList = new Set();
+
+    if (mood) moodFoods[mood].forEach(x => finalList.add(x));
+    if (weather) weatherFoods[weather].forEach(x => finalList.add(x));
+
+    finalList.forEach(item => {
+        output.innerHTML += `
+            <div class="item-row">
+                <label>
+                    <input type="checkbox" class="itemCheck" value="${item}">
+                    ${item}
+                </label>
+                <span>₹${priceList[item]}</span>
+            </div>
+        `;
+    });
+}
+
+function generateBill() {
+    const selectedItems = Array.from(document.querySelectorAll(".itemCheck:checked"))
+                               .map(c => c.value);
+
+    if (selectedItems.length === 0) {
+        alert("Please select at least one item!");
+        return;
+    }
+
+    let total = 0;
+    let billHTML = `
+        <h3>Your Bill</h3>
+        <table>
+            <tr>
+                <th>Item</th>
+                <th>Price (₹)</th>
+            </tr>
+    `;
+
+    selectedItems.forEach(item => {
+        billHTML += `
+            <tr>
+                <td>${item}</td>
+                <td>${priceList[item]}</td>
+            </tr>
+        `;
+        total += priceList[item];
+    });
+
+    billHTML += `
+        <tr>
+            <th>Total Amount</th>
+            <th>₹${total}</th>
+        </tr>
+        </table>
+    `;
+
+    document.getElementById("billOutput").innerHTML = billHTML;
+}
+</script>
+
+
+
+</body></html>
